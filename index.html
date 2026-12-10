@@ -9,8 +9,10 @@
 <link rel="canonical" href="https://vervenveda.com/Iran.github.io/">
 <link rel="stylesheet" href="assets/css/style.css">
 <title>Iran | Art · Music · Script · Legacy · Innovation</title>
+<link rel="stylesheet" href="https://vervenveda.com/assets/vnv-core-toolbar-pilot.css">
+<style id="vnv-core02-iran-index">#menuOverlay,#cultureModal{transition:opacity .18s ease,visibility .18s ease}#menuOverlay.open,#cultureModal.open{z-index:2147483000!important}#menuOverlay .menu-drawer{transition:transform .2s ease}#vnvHeaderAutoPopulate .vnv-header-inner{direction:ltr}#vnvHeaderAutoPopulate #languageToggle{box-sizing:border-box;min-height:33px;height:33px;font-size:16px;border-radius:7px;max-width:100%}</style>
 </head>
-<body data-i18n-page="home">
+<body data-i18n-page="home" data-vnv-core-toolbar-pilot="v1">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="shell header-inner">
@@ -166,5 +168,32 @@
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>VNV_TICKER.autoPopulate({label:"Iran Quick Links",max:14});</script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
+<script id="vnv-core02-iran-config">
+(()=>{"use strict";
+ const legacyIndex=document.getElementById("menuButton");
+ const authoredLanguage=document.getElementById("languageToggle");
+ window.KhaemenesClassToolsConfigV1=Object.freeze({
+  id:"iran-gateway",toggleLabel:"Tools",ariaLabel:"Iran page tools",
+  tools:[
+   {type:"action",label:"Index",sub:"Local page index",action:"index"},
+   {type:"link",label:"Culture",sub:"Culture",href:"#portals"},
+   {type:"link",label:"Legacy",sub:"Legacy",href:"#legacy-strip"},
+   {type:"link",label:"Research",sub:"Research",href:"research/index.html"},
+   {type:"link",label:"Notebook",sub:"Notebook",href:"learning/iran-research-notebook.html"},
+   {type:"link",label:"Sources",sub:"Sources",href:"SOURCES.md"}
+  ],
+  actions:{index({setOpen}){setOpen(false);document.getElementById("vnvClassToolsToggle")?.focus();legacyIndex?.click()}}
+ });
+ const header=window.VNV_HEADER?.mount({replaceLegacy:true,actions:[],title:"Iran",subtitle:"Culture · Memory · Inquiry",home:"https://vervenveda.com/",icon:"V"});
+ // Retain the authored bilingual control and its original event bindings.
+ // Do not run a second document-language engine until an approved adapter exists.
+ const slot=header?.querySelector("[data-vnv-language-slot]");
+ if(slot&&authoredLanguage){slot.setAttribute("aria-label","Page language");slot.append(authoredLanguage)}
+})();
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+<script src="https://vervenveda.com/assets/vnv-core-toolbar-pilot.js"></script>
 </body>
 </html>
